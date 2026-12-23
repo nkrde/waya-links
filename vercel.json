@@ -1,0 +1,5 @@
+{
+  "cleanUrls": true,
+  "rewrites": [{ "source": "/cms", "destination": "/admin.html" }],
+  "headers": [{ "source": "/site.json", "headers": [{ "key": "Cache-Control", "value": "no-store" }] }]
+}
