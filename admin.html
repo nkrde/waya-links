@@ -40,7 +40,7 @@ button{font:inherit;cursor:pointer}input,textarea{font:inherit}
 </div></section>
 <aside class="prev"><div><div class="phone"><iframe id="pv" title="Preview"></iframe></div><div class="links-row"><a href="./" target="_blank">Open live page ↗</a></div></div></aside></div></div>
 <script>
-const REPO=(()=>{const h=location.hostname.split('.')[0],seg=location.pathname.split('/').filter(Boolean)[0];return h+'/'+seg})();
+const REPO='nkrde/waya-links'; // repo that holds site.json
 let T=localStorage.getItem('wl_gh')||'',D=null,SHA='',dirty=false;
 const $=id=>document.getElementById(id);
 const gh=(p,o={})=>fetch('https://api.github.com/repos/'+REPO+'/contents/'+p,{...o,headers:{Authorization:'Bearer '+T,Accept:'application/vnd.github+json'}});

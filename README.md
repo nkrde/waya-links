@@ -1,7 +1,10 @@
 # WAYA Links (GitHub Pages version)
 
-- Public page: https://<user>.github.io/<repo>/        → put in the Instagram bio
-- CMS:         https://<user>.github.io/<repo>/admin.html
+- Public page: https://YOUR-DOMAIN/            → put in the Instagram bio
+- CMS:         https://YOUR-DOMAIN/admin.html
+
+Works on Vercel (import repo, framework: Other, no build command) or GitHub Pages.
+The CMS always saves to nkrde/waya-links (set in admin.html: REPO).
 
 ## Setup (one time)
 1. Push these files to the repo's main branch.
