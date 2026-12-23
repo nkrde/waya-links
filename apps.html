@@ -47,7 +47,7 @@ html:not(.dark) body{background:radial-gradient(900px 500px at 15% 0%,rgba(107,1
 }
 .legal-d,.soc-d{display:none}
 .adm{display:inline-block;margin-top:8px;font-size:11px;color:inherit;opacity:.7;text-decoration:underline}.adm:hover{opacity:1}
-.hint{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:560px;height:96px;pointer-events:none;display:flex;align-items:flex-end;justify-content:center;padding-bottom:max(18px,env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(0,0,0,.28),rgba(0,0,0,0));transition:opacity .4s;z-index:5}
+.hint{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:560px;height:96px;pointer-events:none;display:flex;align-items:flex-end;justify-content:flex-end;padding-right:max(22px,env(safe-area-inset-right));padding-bottom:max(18px,env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(0,0,0,.28),rgba(0,0,0,0));transition:opacity .4s;z-index:5}
 .hint span{width:36px;height:36px;border-radius:50%;background:rgba(28,28,30,.75);display:grid;place-items:center;animation:wig 1.6s ease-in-out infinite}.hint svg{width:18px;height:18px;color:#fff}
 @keyframes wig{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 .hint.off{opacity:0}@media(min-width:900px){.hint{display:none}}@media(prefers-reduced-motion:reduce){.hint span{animation:none}}
