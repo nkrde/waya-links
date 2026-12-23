@@ -2,7 +2,7 @@
   "profile": {
     "name": "WAYA | @wayaindia",
     "bio": "Equity | Futures & Options | MCX | PMS\n- SEBI Registered Research Advisory",
-    "avatar": "/avatar.png"
+    "avatar": "logo.svg"
   },
   "links": [
     {
@@ -47,5 +47,5 @@
     "facebook": "https://facebook.com/wayaindia",
     "youtube": "https://youtube.com/@wayaindia"
   },
-  "footer": "SEBI Registered Research Analyst · INH000010876"
+  "footer": "SEBI Registered Research Analyst \u00b7 INH000010876"
 }
