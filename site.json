@@ -1,0 +1,65 @@
+{
+  "profile": {
+    "name": "WAYA | @wayaindia",
+    "bio": "Equity | Futures & Options | MCX | PMS\nSEBI Registered Research Advisory"
+  },
+  "links": [
+    {
+      "id": "l1",
+      "title": "Visit Website",
+      "url": "https://thewaya.com",
+      "enabled": true
+    },
+    {
+      "id": "l2",
+      "title": "Waya FnO",
+      "sub": "Futures & Options",
+      "url": "https://waya.sng.link",
+      "cta": "Download Now",
+      "icon": "icon-fno.svg",
+      "theme": "fno",
+      "card": true,
+      "enabled": true
+    },
+    {
+      "id": "l3",
+      "title": "Waya Equity",
+      "sub": "Equity Calls",
+      "url": "https://waya.sng.link",
+      "cta": "Download Now",
+      "icon": "icon-equity.svg",
+      "theme": "eq",
+      "card": true,
+      "enabled": true
+    },
+    {
+      "id": "l4",
+      "title": "Waya MCX",
+      "sub": "Commodities",
+      "url": "https://waya.sng.link",
+      "cta": "Download Now",
+      "icon": "icon-mcx.svg",
+      "theme": "mcx",
+      "card": true,
+      "enabled": true
+    },
+    {
+      "id": "l5",
+      "title": "Waya PMS",
+      "sub": "Portfolio Management Service",
+      "url": "https://thewaya.com/pms",
+      "cta": "Know More →",
+      "iconText": "PMS",
+      "theme": "pms",
+      "card": true,
+      "enabled": true
+    }
+  ],
+  "socials": {
+    "x": "https://x.com/wayaindia",
+    "linkedin": "https://www.linkedin.com/company/wayaindia",
+    "facebook": "https://facebook.com/wayaindia",
+    "youtube": "https://youtube.com/@wayaindia"
+  },
+  "footer": "SEBI Registered Research Analyst · INH000010876"
+}

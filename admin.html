@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WAYA Links · CMS</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f3f3f1;color:#1e1e1e}button,input,textarea,select{font:inherit}
+.bar{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid #e6e6e2;background:#fafaf9;position:sticky;top:0;z-index:3}
+.brand{font-weight:700}.pill{display:flex;align-items:center;gap:8px}.st{font-size:11px;font-weight:700;color:#fff;background:#9ca3af;border-radius:8px;padding:3px 8px}.st.d{background:#f59e0b}.st.l{background:#16a34a}
+.pub{background:#7c3aed;color:#fff;border:0;border-radius:22px;padding:10px 22px;font-weight:600;cursor:pointer}
+.main{display:grid;grid-template-columns:520px minmax(0,1fr);gap:28px;padding:24px}
+.ed{background:#fff;border-radius:20px;padding:24px;align-self:start}
+h2{font-size:18px;margin:0 0 14px}h3{font-size:14px;margin:22px 0 10px;color:#555}
+label.f{display:block;font-size:12px;color:#777;margin:10px 0 4px}input.i,textarea.i,select.i{width:100%;border:1px solid #e3e3e0;border-radius:10px;padding:9px 11px;background:#fff}
+.card{border:1px solid #e6e6e3;border-radius:16px;padding:12px 14px;margin-bottom:10px;background:#fcfcfb}.card.off{opacity:.55}
+.ch{display:flex;align-items:center;gap:10px}.drag{cursor:grab;color:#aaa;user-select:none}.ch .t{flex:1;font-weight:600}
+.tg{width:40px;height:22px;border-radius:11px;background:#ccc;border:0;position:relative;cursor:pointer;flex:none}.tg::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}.tg.on{background:#16a34a}.tg.on::after{left:21px}
+.x{border:0;background:none;color:#999;cursor:pointer}.ex{border:0;background:none;cursor:pointer;color:#7c3aed;font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.acts{display:flex;gap:8px;margin:6px 0 12px}.btn{border:1px solid #ddd;background:#fff;border-radius:18px;padding:8px 14px;cursor:pointer;font-size:13px}.btn.k{background:#111;color:#fff;border-color:#111}
+.pv{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;align-content:flex-start}
+.pvb{background:#fff;border-radius:20px;padding:14px}.pvb p{margin:0 0 10px;font-size:12px;font-weight:600;color:#666}
+.web{width:640px;height:400px;overflow:hidden;border-radius:12px;border:1px solid #e5e5e5}.web iframe{width:1280px;height:800px;border:0;transform:scale(.5);transform-origin:0 0}
+.mob{width:250px;height:540px;border-radius:38px;background:#1c1c1e;padding:9px;box-shadow:0 12px 30px rgba(0,0,0,.18)}.mob div{width:100%;height:100%;border-radius:30px;overflow:hidden}.mob iframe{width:390px;height:844px;border:0;transform:scale(.594);transform-origin:0 0}
+.login{max-width:380px;margin:14vh auto;background:#fff;border-radius:20px;padding:30px;box-shadow:0 10px 40px rgba(0,0,0,.08)}.login input{width:100%;border:1px solid #ddd;border-radius:12px;padding:12px;margin:12px 0}.err{color:#dc2626;font-size:13px;min-height:18px}
+@media(max-width:1250px){.main{grid-template-columns:460px 1fr}.web{width:480px;height:300px}.web iframe{transform:scale(.375)}}
+@media(max-width:980px){.main{grid-template-columns:1fr}}
+</style></head><body>
+<div id="login" class="login" hidden><h2>WAYA Links CMS</h2><p style="font-size:13px;color:#666">Paste a GitHub fine-grained token with <b>Contents: read and write</b> on nkrde/waya-links. It stays in this browser.</p><input id="pw" type="password" placeholder="github_pat_..."><div class="err" id="lerr"></div><button class="btn k" style="width:100%" id="lbtn">Log in</button></div>
+<div id="app" hidden>
+<div class="bar"><span class="brand">WAYA Links CMS</span><div class="pill"><span class="st" id="st">Saved</span><a class="btn" href="./" target="_blank">Open live ↗</a><button class="pub" id="pub">Publish</button></div></div>
+<div class="main">
+<section class="ed">
+<h2>Profile</h2><label class="f">Name</label><input class="i" id="name"><label class="f">Bio</label><textarea class="i" id="bio" rows="2"></textarea>
+<h3>Links and cards</h3><div class="acts"><button class="btn" id="addB">+ Button</button><button class="btn k" id="addC">+ App card</button></div><div id="list"></div>
+<h3>Social icons</h3><div id="soc"></div>
+<h3>Footer</h3><input class="i" id="foot">
+</section>
+<section class="pv"><div class="pvb"><p>Web</p><div class="web"><iframe id="pw1" title="Web preview"></iframe></div></div><div class="pvb"><p>Mobile</p><div class="mob"><div><iframe id="pw2" title="Mobile preview"></iframe></div></div></div></section>
+</div></div>
+<script>
+const REPO='nkrde/waya-links'; // repo that holds site.json
+let T=localStorage.getItem('wl_gh')||'',D=null,SHA='',dirty=false;
+const $=id=>document.getElementById(id);
+const gh=(p,o={})=>fetch('https://api.github.com/repos/'+REPO+'/contents/'+p,{...o,headers:{Authorization:'Bearer '+T,Accept:'application/vnd.github+json'}});
+const b64e=s=>btoa(unescape(encodeURIComponent(s))),b64d=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,''))));
+async function boot(){if(!T){$('login').hidden=false;return}const r=await gh('site.json');if(!r.ok){localStorage.removeItem('wl_gh');T='';$('lerr').textContent='Token not accepted for '+REPO;$('login').hidden=false;return}const j=await r.json();SHA=j.sha;D=JSON.parse(b64d(j.content));$('login').hidden=true;$('app').hidden=false;render()}
+$('lbtn').onclick=()=>{T=$('pw').value.trim();localStorage.setItem('wl_gh',T);boot()};$('pw').onkeydown=e=>{if(e.key==='Enter')$('lbtn').click()};
+const mark=()=>{dirty=true;$('st').textContent='Draft';$('st').className='st d'};
+const img=s=>s.replace(/^\//,'');
+
+const themes={fno:'FnO (purple)',eq:'Equity (blue)',mcx:'MCX (amber)',pms:'PMS (green)'};
+let open={};
+function push(){for(const f of [$('pw1'),$('pw2')])try{f.contentWindow.postMessage({wlPreview:D},location.origin)}catch(e){}}
+function field(lbl,val,on,wide){const w=document.createElement('div');if(wide)w.style.gridColumn='1/-1';w.innerHTML=`<label class="f">${lbl}</label><input class="i">`;const ip=w.querySelector('input');ip.value=val||'';ip.oninput=()=>{on(ip.value);mark();push()};return w}
+function render(){$('name').value=D.profile.name;$('bio').value=D.profile.bio;$('foot').value=D.footer||'';
+ const L=$('list');L.innerHTML='';D.links.forEach((l,i)=>{const c=document.createElement('div');c.className='card'+(l.enabled?'':' off');c.draggable=true;
+  c.innerHTML=`<div class="ch"><span class="drag">⋮⋮</span><span class="t"></span><button class="ex">${open[l.id]?'Close':'Edit'}</button><button class="tg ${l.enabled?'on':''}" title="Show / hide"></button><button class="x" title="Delete">🗑</button></div>`;
+  c.querySelector('.t').textContent=(l.card?'Card · ':'Button · ')+l.title;
+  c.querySelector('.ex').onclick=()=>{open[l.id]=!open[l.id];render()};
+  c.querySelector('.tg').onclick=()=>{l.enabled=!l.enabled;mark();render()};
+  c.querySelector('.x').onclick=e=>{const b=e.currentTarget;if(b.dataset.c){D.links.splice(i,1);mark();render()}else{b.dataset.c=1;b.textContent='Sure?'}};
+  if(open[l.id]){const g=document.createElement('div');g.className='grid2';g.append(field('Title',l.title,v=>{l.title=v;c.querySelector('.t').textContent=(l.card?'Card · ':'Button · ')+v}),field('Link URL',l.url,v=>l.url=v));
+   if(l.card){g.append(field('Subtitle',l.sub,v=>l.sub=v),field('Button text',l.cta,v=>l.cta=v),field('Icon file (e.g. icon-fno.svg)',l.icon,v=>l.icon=v),field('Text icon (if no file)',l.iconText,v=>l.iconText=v));
+    const w=document.createElement('div');w.innerHTML='<label class="f">Colour</label><select class="i"></select>';const s=w.querySelector('select');for(const[k,v]of Object.entries(themes)){const o=new Option(v,k);s.add(o)}s.value=l.theme||'eq';s.onchange=()=>{l.theme=s.value;mark();push()};g.append(w)}
+   c.appendChild(g)}
+  c.ondragstart=e=>e.dataTransfer.setData('i',i);c.ondragover=e=>e.preventDefault();c.ondrop=e=>{e.preventDefault();const f=+e.dataTransfer.getData('i');const[m]=D.links.splice(f,1);D.links.splice(i,0,m);mark();render()};L.appendChild(c)});
+ const S=$('soc');S.innerHTML='';D.socials=D.socials||{};const g=document.createElement('div');g.className='grid2';['x','linkedin','facebook','youtube','instagram'].forEach(k=>g.append(field(k,D.socials[k],v=>D.socials[k]=v)));S.appendChild(g);push()}
+const nid=()=>'l'+Date.now().toString(36);
+$('addB').onclick=()=>{const l={id:nid(),title:'New button',url:'https://',enabled:true};D.links.push(l);open[l.id]=1;mark();render()};
+$('addC').onclick=()=>{const l={id:nid(),title:'New app',sub:'Subtitle',url:'https://',cta:'Download Now',iconText:'APP',theme:'eq',card:true,enabled:true};D.links.push(l);open[l.id]=1;mark();render()};
+$('name').oninput=e=>{D.profile.name=e.target.value;mark();push()};$('bio').oninput=e=>{D.profile.bio=e.target.value;mark();push()};$('foot').oninput=e=>{D.footer=e.target.value;mark();push()};
+for(const f of [$('pw1'),$('pw2')]){f.onload=push;f.src='./?preview='+Date.now()}
+$('pub').onclick=async()=>{$('st').textContent='Publishing…';const r=await gh('site.json',{method:'PUT',body:JSON.stringify({message:'CMS: update links',content:b64e(JSON.stringify(D,null,2)),sha:SHA})});
+ if(r.ok){SHA=(await r.json()).content.sha;dirty=false;$('st').textContent='Live in ~1 min';$('st').className='st l'}else{$('st').textContent='Failed: '+r.status;if(r.status===409)alert('Someone else published. Reload the page.')}};
+addEventListener('beforeunload',e=>{if(dirty)e.preventDefault()});boot();
+</script></body></html>

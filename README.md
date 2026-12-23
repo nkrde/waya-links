@@ -11,3 +11,8 @@ Link page for the Instagram bio. One static page, no build, no CMS.
 Any static host works (our server via nginx, Vercel, Netlify, GitHub Pages).
 Serve the folder as-is, point a domain such as links.thewaya.com at it, enable HTTPS,
 then put that URL in the Instagram bio.
+
+## CMS (optional)
+`/admin` edits `site.json` through the GitHub API (fine-grained token, Contents read/write on this repo).
+The page reads `site.json` on load, so CMS changes go live after the host redeploys (about a minute).
+Devs can also edit `site.json` directly instead of `index.html`.
