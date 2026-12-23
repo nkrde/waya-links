@@ -1,0 +1,51 @@
+{
+  "profile": {
+    "name": "WAYA | @wayaindia",
+    "bio": "Equity | Futures & Options | MCX | PMS\n- SEBI Registered Research Advisory",
+    "avatar": "/avatar.png"
+  },
+  "links": [
+    {
+      "id": "l1",
+      "title": "Visit Website",
+      "url": "https://thewaya.com",
+      "enabled": true,
+      "clicks": 2
+    },
+    {
+      "id": "l2",
+      "title": "Futures & Options - Register Now",
+      "url": "https://waya.sng.link",
+      "enabled": true,
+      "clicks": 0
+    },
+    {
+      "id": "l3",
+      "title": "Equity Calls - Register Now",
+      "url": "https://waya.sng.link",
+      "enabled": true,
+      "clicks": 0
+    },
+    {
+      "id": "l4",
+      "title": "MCX - Commodities",
+      "url": "https://waya.sng.link",
+      "enabled": true,
+      "clicks": 0
+    },
+    {
+      "id": "l5",
+      "title": "Waya PMS | Portfolio Management Service",
+      "url": "https://thewaya.com/pms",
+      "enabled": true,
+      "clicks": 0
+    }
+  ],
+  "socials": {
+    "x": "https://x.com/wayaindia",
+    "linkedin": "https://www.linkedin.com/company/wayaindia",
+    "facebook": "https://facebook.com/wayaindia",
+    "youtube": "https://youtube.com/@wayaindia"
+  },
+  "footer": "SEBI Registered Research Analyst · INH000010876"
+}
