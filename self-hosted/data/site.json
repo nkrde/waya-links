@@ -14,31 +14,43 @@
     },
     {
       "id": "l2",
-      "title": "Futures & Options - Register Now",
+      "title": "Futures & Options",
       "url": "https://waya.sng.link",
       "enabled": true,
-      "clicks": 0
+      "clicks": 0,
+      "cta": "Download Now",
+      "card": true,
+      "icon": "/icon-fno.svg"
     },
     {
       "id": "l3",
-      "title": "Equity Calls - Register Now",
+      "title": "Equity Calls",
       "url": "https://waya.sng.link",
       "enabled": true,
-      "clicks": 0
+      "clicks": 0,
+      "cta": "Download Now",
+      "card": true,
+      "icon": "/icon-equity.svg"
     },
     {
       "id": "l4",
       "title": "MCX - Commodities",
       "url": "https://waya.sng.link",
       "enabled": true,
-      "clicks": 0
+      "clicks": 0,
+      "cta": "Download Now",
+      "card": true,
+      "icon": "/icon-mcx.svg"
     },
     {
       "id": "l5",
-      "title": "Waya PMS | Portfolio Management Service",
+      "title": "Waya PMS",
       "url": "https://thewaya.com/pms",
       "enabled": true,
-      "clicks": 0
+      "clicks": 0,
+      "cta": "Know More",
+      "card": true,
+      "iconText": "PMS"
     }
   ],
   "socials": {
